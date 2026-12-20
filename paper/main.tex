@@ -58,7 +58,16 @@
 \ppfront{
 \maketitle
 \begin{abstract}
-ABSTRACT
+Can images of the Sun tell us that a strong flare is coming, and do they tell us more than a simple measurement? We test this on
+SDOBenchmark, where forecasts use up to 40 images of an active region to predict its strongest flare in the next 24 hours. On the benchmark's official error, a constant
+guess beats the published network. We compare that constant, logistic regression on simple magnetic and sunspot measurements, and image networks, with hypotheses fixed before
+training, test regions that no model has seen, and intervals that resample regions. All models beat guessing: for flares of class M or above the
+network with all images reaches an AUC of \res{aucMAll} (95\% interval \res{aucMAllLo} to \res{aucMAllHi}). The simple measurements reach \res{aucMNum}. One number,
+the length of the line between strong opposite magnetic polarities, reaches \res{one} without any fitting. The test set has only \res{nTestMRegions} regions with strong flares and cannot separate these
+models. Out of fold on \res{nTrainMRegions} such training regions the network leads the fitted measurements by \res{oofDiffNum} (\res{oofDiffNumLo} to \res{oofDiffNumHi}), an exploratory
+result. Images from earlier moments add nothing we can measure. Four of five hypotheses failed. We also find that the labels were corrected with the calibration factor
+of the wrong X-ray channel, which shifts the line between flare classes C and M. New models on this benchmark should be compared with one magnetic number, with
+intervals over regions. All code is one public notebook, and a browser game lets readers compete with the model.
 \end{abstract}
 }
 

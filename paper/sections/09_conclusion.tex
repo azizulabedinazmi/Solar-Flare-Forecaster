@@ -1,9 +1,17 @@
 \section{Conclusion}\label{sec:conclusion}
 
-\draftnote{what is now known, what failed, what can be reused. No summary of the summary.}
+Flare forecasts from images do beat guessing on SDOBenchmark. They do not clearly beat one magnetic number on its test set. On the larger training pool the network is ahead by a few hundredths of AUC, and the
+gain seems to come from the AIA channels, not from the earlier moments. That is a hypothesis for a larger test, for example on SuryaBench~\cite{roy2025suryabench}.
+
+For this benchmark we suggest three habits: report a skill score next to the MAE, include the length of the polarity line as a baseline, and compute intervals over
+active regions.
 
 \section*{AI-use disclosure}
-State which AI tools were used, for what, and that the author is responsible for the content. AI tools are not authors.
+Claude (Opus 5.5, Anthropic), accessed through Claude Code, was used to write and debug code, run experiments under the author's
+supervision, generate figures, and draft and edit parts of the manuscript. The author directed the work and takes full
+responsibility for the content.
 
 \section*{Code and data availability}
-Code: \href{https://github.com/azizulabedinazmi/REPO}{github.com/azizulabedinazmi/REPO} (licence). Notebooks: \href{https://www.kaggle.com/azizulabedinazmi/code}{kaggle.com/azizulabedinazmi/code}. Data keep their source licences.
+All code is one notebook, \href{https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster}{on Kaggle} and in the
+\href{https://github.com/azizulabedinazmi/Solar-Flare-Forecaster}{repository} (MIT licence), which also holds the research plan with its dated changes. The
+\href{https://huggingface.co/spaces/azizulabedinazmi/solar-flare-forecaster}{game} runs in the browser. SDOBenchmark is available on Kaggle under CC0~\cite{sdobenchmark2018}.

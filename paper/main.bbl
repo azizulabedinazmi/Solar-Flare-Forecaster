@@ -1,0 +1,225 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Leka et~al.(2019)Leka, Park, Kusano, Andries, Barnes, Bingham,
+  Bloomfield, McCloskey, et~al.]{leka2019}
+K.~D. Leka, Sung-Hong Park, Kanya Kusano, Jesse Andries, Graham Barnes, Suzy
+  Bingham, D.~Shaun Bloomfield, Aoife~E. McCloskey, et~al.
+\newblock {A Comparison of Flare Forecasting Methods. II. Benchmarks, Metrics,
+  and Performance Results for Operational Solar Flare Forecasting Systems}.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 243:\penalty0 36,
+  2019.
+\newblock \doi{10.3847/1538-4365/ab2e12}.
+
+\bibitem[Pesnell et~al.(2012)Pesnell, Thompson, and Chamberlin]{pesnell2012}
+W.~Dean Pesnell, B.~J. Thompson, and P.~C. Chamberlin.
+\newblock {The Solar Dynamics Observatory (SDO)}.
+\newblock \emph{Solar Physics}, 275:\penalty0 3--15, 2012.
+\newblock \doi{10.1007/s11207-011-9841-3}.
+
+\bibitem[Bolzern and Aerni(2018)]{sdobenchmark2018}
+Roman Bolzern and Michael Aerni.
+\newblock {SDOBenchmark}: a machine learning image dataset for the prediction
+  of solar flares.
+\newblock Institute for Data Science, FHNW, Switzerland.
+  \url{https://i4ds.github.io/SDOBenchmark/}, 2018.
+
+\bibitem[Schrijver(2007)]{schrijver2007}
+Carolus~J. Schrijver.
+\newblock {A Characteristic Magnetic Field Pattern Associated with All Major
+  Solar Flares and Its Use in Flare Forecasting}.
+\newblock \emph{The Astrophysical Journal}, 655:\penalty0 L117--L120, 2007.
+\newblock \doi{10.1086/511857}.
+
+\bibitem[Bobra and Couvidat(2015)]{bobra2015}
+M.~G. Bobra and S.~Couvidat.
+\newblock {Solar Flare Prediction Using {SDO/HMI} Vector Magnetic Field Data
+  with a Machine-Learning Algorithm}.
+\newblock \emph{The Astrophysical Journal}, 798:\penalty0 135, 2015.
+\newblock \doi{10.1088/0004-637x/798/2/135}.
+
+\bibitem[Nishizuka et~al.(2018)Nishizuka, Sugiura, Kubo, Den, and
+  Ishii]{nishizuka2018}
+N.~Nishizuka, K.~Sugiura, Y.~Kubo, M.~Den, and M.~Ishii.
+\newblock {Deep Flare Net (DeFN) Model for Solar Flare Prediction}.
+\newblock \emph{The Astrophysical Journal}, 858:\penalty0 113, 2018.
+\newblock \doi{10.3847/1538-4357/aab9a7}.
+
+\bibitem[Huang et~al.(2018)Huang, Wang, Xu, Liu, Li, and Dai]{huang2018}
+Xin Huang, Huaning Wang, Long Xu, Jinfu Liu, Rong Li, and Xinghua Dai.
+\newblock {Deep Learning Based Solar Flare Forecasting Model. I. Results for
+  Line-of-sight Magnetograms}.
+\newblock \emph{The Astrophysical Journal}, 856:\penalty0 7, 2018.
+\newblock \doi{10.3847/1538-4357/aaae00}.
+
+\bibitem[Barnes et~al.(2016)Barnes, Leka, Schrijver, Colak, Qahwaji, Ashamari,
+  Yuan, Zhang, et~al.]{barnes2016}
+G.~Barnes, K.~D. Leka, C.~J. Schrijver, T.~Colak, R.~Qahwaji, O.~W. Ashamari,
+  Y.~Yuan, J.~Zhang, et~al.
+\newblock {A Comparison of Flare Forecasting Methods. I. Results from the
+  ``All-Clear'' Workshop}.
+\newblock \emph{The Astrophysical Journal}, 829:\penalty0 89, 2016.
+\newblock \doi{10.3847/0004-637x/829/2/89}.
+
+\bibitem[Camporeale and Berger(2025)]{camporeale2025}
+Enrico Camporeale and Thomas~E. Berger.
+\newblock {Verification of the NOAA Space Weather Prediction Center Solar Flare
+  Forecast (1998--2024)}.
+\newblock \emph{Space Weather}, 23:\penalty0 e2025SW004546, 2025.
+\newblock \doi{10.1029/2025sw004546}.
+
+\bibitem[Y{\i}ld{\i}r{\i}m(2026)]{yildirim2026}
+Kadir~Can Y{\i}ld{\i}r{\i}m.
+\newblock {An Independent Evaluation of Surya's Solar Flare Forecasting: Cheap
+  Baselines Match a 366M-Parameter Foundation Model}.
+\newblock \emph{Preprint}, 2026.
+\newblock \doi{10.22541/essoar.15008581/v1}.
+
+\bibitem[Francisco et~al.(2025)Francisco, Berretti, Chierichini, Mugatwala,
+  Fernandes, Barata, and Del~Moro]{francisco2025}
+G.~Francisco, M.~Berretti, S.~Chierichini, R.~Mugatwala, J.~Fernandes,
+  T.~Barata, and D.~Del~Moro.
+\newblock {Limits of Solar Flare Forecasting Models and New Deep Learning
+  Approach}.
+\newblock \emph{The Astrophysical Journal}, 985:\penalty0 108, 2025.
+\newblock \doi{10.3847/1538-4357/adc56d}.
+
+\bibitem[Bloomfield et~al.(2012)Bloomfield, Higgins, McAteer, and
+  Gallagher]{bloomfield2012}
+D.~Shaun Bloomfield, Paul~A. Higgins, R.~T.~James McAteer, and Peter~T.
+  Gallagher.
+\newblock {Toward Reliable Benchmarking of Solar Flare Forecasting Methods}.
+\newblock \emph{The Astrophysical Journal}, 747:\penalty0 L41, 2012.
+\newblock \doi{10.1088/2041-8205/747/2/l41}.
+
+\bibitem[Yun and Shin(2024)]{yun2024}
+Juyoung Yun and Jungmin Shin.
+\newblock {Extreme Solar Flare Prediction Using Residual Networks with HMI
+  Magnetograms and Intensitygrams}.
+\newblock \emph{arXiv preprint arXiv:2405.14750}, 2024.
+
+\bibitem[Srisukhawasu et~al.(2025)Srisukhawasu, Somnam, and
+  Madlee]{srisukhawasu2025}
+Phanuphat Srisukhawasu, Thanyanan Somnam, and Suttiwat Madlee.
+\newblock {Enhancing Strong Solar Flare Prediction Using Convolutional
+  Autoencoders for Anomaly Detection on HMI Magnetograms}.
+\newblock \emph{Preprint}, 2025.
+\newblock \doi{10.22541/essoar.174431882.20472576/v1}.
+
+\bibitem[Sawalha et~al.(2026)Sawalha, Alajlouni, Al-Haj, Almanasrah, and
+  Al-Kadi]{sawalha2026}
+Adnan Sawalha, Basil Alajlouni, Ihmaidan Al-Haj, Ahmad Almanasrah, and Omar
+  Al-Kadi.
+\newblock {FFT-Enhanced Multi-Wavelength Fusion for Severe Solar Flare
+  Classification}.
+\newblock In \emph{2026 IEEE Jordan Conference on Applied Electrical
+  Engineering and Computing Technologies (AEECT)}, pages 321--326, 2026.
+\newblock \doi{10.1109/aeect69724.2026.11657806}.
+
+\bibitem[Alatoom and Nikolaou(2026)]{alatoom2026}
+Dunia Alatoom and Nikos Nikolaou.
+\newblock {Multi-Wavelength Transformer-Based 24-Hour Solar Flare Forecasting
+  at the Active-Region Level}.
+\newblock \emph{Space Weather}, 24:\penalty0 e2026SW005010, 2026.
+\newblock \doi{10.1029/2026sw005010}.
+
+\bibitem[Popowicz(2025)]{popowicz2025}
+Adam Popowicz.
+\newblock {Toward Reliable Solar Flare Forecasting: Exploring Multi-Wavelength
+  Data from the Solar Dynamics Observatory}.
+\newblock \emph{Preprint}, 2025.
+\newblock \doi{10.20944/preprints202501.0895.v1}.
+
+\bibitem[Roy et~al.(2025)Roy, Hegde, Schmude, Lin, Gaur, Lal, Mandal, Singh,
+  et~al.]{roy2025suryabench}
+Sujit Roy, Dinesha~V. Hegde, Johannes Schmude, Amy Lin, Vishal Gaur, Rohit Lal,
+  Kshitiz Mandal, Talwinder Singh, et~al.
+\newblock {SuryaBench: Benchmark Dataset for Advancing Machine Learning in
+  Heliophysics and Space Weather Prediction}.
+\newblock \emph{arXiv preprint arXiv:2508.14107}, 2025.
+
+\bibitem[Lemen et~al.(2012)Lemen, Title, Akin, Boerner, Chou, Drake, Duncan,
+  Edwards, et~al.]{lemen2012}
+James~R. Lemen, Alan~M. Title, David~J. Akin, Paul~F. Boerner, Catherine Chou,
+  Jerry~F. Drake, Dexter~W. Duncan, Christopher~G. Edwards, et~al.
+\newblock {The Atmospheric Imaging Assembly (AIA) on the Solar Dynamics
+  Observatory (SDO)}.
+\newblock \emph{Solar Physics}, 275:\penalty0 17--40, 2012.
+\newblock \doi{10.1007/s11207-011-9776-8}.
+
+\bibitem[Scherrer et~al.(2012)Scherrer, Schou, Bush, Kosovichev, Bogart,
+  Hoeksema, Liu, Duvall, et~al.]{scherrer2012}
+P.~H. Scherrer, J.~Schou, R.~I. Bush, A.~G. Kosovichev, R.~S. Bogart, J.~T.
+  Hoeksema, Y.~Liu, T.~L. Duvall, et~al.
+\newblock {The Helioseismic and Magnetic Imager (HMI) Investigation for the
+  Solar Dynamics Observatory (SDO)}.
+\newblock \emph{Solar Physics}, 275:\penalty0 207--227, 2012.
+\newblock \doi{10.1007/s11207-011-9834-2}.
+
+\bibitem[Mothersbaugh et~al.(2025)Mothersbaugh, Machol, and
+  Zetterlund]{noaaxrs2025}
+James Mothersbaugh, III, Janet Machol, and Erika Zetterlund.
+\newblock Readme for science-quality {GOES} 8--15 {XRS} data.
+\newblock NOAA National Centers for Environmental Information.
+  \url{https://archive.data.noaa.gov/satellite-spaceweather/GOES1-15/docs/goes_science_quality_data/GOES_1-15_XRS_Science-Quality_Data_Readme.pdf},
+  2025.
+
+\bibitem[Hu et~al.(2025)Hu, Jin, Verma, Liu, Manchester, Zhao, Gombosi, and
+  Chen]{hu2025defects}
+Ke~Hu, Kevin Jin, Victor Verma, Weihao Liu, Ward Manchester, Lulu Zhao, Tamas
+  Gombosi, and Yang Chen.
+\newblock {Defects and Inconsistencies in Solar Flare Data Sources:
+  Implications for Machine Learning Forecasting}.
+\newblock \emph{arXiv preprint arXiv:2512.13417}, 2025.
+
+\bibitem[He et~al.(2015)He, Zhang, Ren, and Sun]{he2015resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock {Deep Residual Learning for Image Recognition}.
+\newblock \emph{arXiv preprint arXiv:1512.03385}, 2015.
+
+\bibitem[Wightman et~al.(2021)Wightman, Touvron, and J{\'e}gou]{wightman2021}
+Ross Wightman, Hugo Touvron, and Herv{\'e} J{\'e}gou.
+\newblock {ResNet strikes back: An improved training procedure in timm}.
+\newblock \emph{arXiv preprint arXiv:2110.00476}, 2021.
+
+\bibitem[Loshchilov and Hutter(2017)]{loshchilov2017adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock {Decoupled Weight Decay Regularization}.
+\newblock \emph{arXiv preprint arXiv:1711.05101}, 2017.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, et~al.]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, et~al.
+\newblock {PyTorch: An Imperative Style, High-Performance Deep Learning
+  Library}.
+\newblock \emph{arXiv preprint arXiv:1912.01703}, 2019.
+
+\bibitem[Ahmadzadeh et~al.(2019)Ahmadzadeh, Hostetter, Aydin, Georgoulis,
+  Kempton, Mahajan, and Angryk]{ahmadzadeh2019}
+Azim Ahmadzadeh, Maxwell Hostetter, Berkay Aydin, Manolis~K. Georgoulis,
+  Dustin~J. Kempton, Sushant~S. Mahajan, and Rafal Angryk.
+\newblock {Challenges with Extreme Class-Imbalance and Temporal Coherence: A
+  Study on Solar Flare Data}.
+\newblock In \emph{2019 IEEE International Conference on Big Data (Big Data)},
+  pages 1423--1431, 2019.
+\newblock \doi{10.1109/bigdata47090.2019.9006505}.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023}
+Sayash Kapoor and Arvind Narayanan.
+\newblock {Leakage and the reproducibility crisis in machine-learning-based
+  science}.
+\newblock \emph{Patterns}, 4:\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Brier(1950)]{brier1950}
+Glenn~W. Brier.
+\newblock {Verification of Forecasts Expressed in Terms of Probability}.
+\newblock \emph{Monthly Weather Review}, 78:\penalty0 1--3, 1950.
+\newblock \doi{10.1175/1520-0493(1950)078<0001:vofeit>2.0.co;2}.
+
+\end{thebibliography}

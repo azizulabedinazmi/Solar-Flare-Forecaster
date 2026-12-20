@@ -29,7 +29,7 @@ magnetogram and continuum image of the Helioseismic and Magnetic Imager~\cite{sc
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.8\linewidth]{figures/fig_sample.pdf}
-  \caption{The test sample with the largest flare. Magnetogram (top) and the 131\,\AA{} channel (bottom) at the four moments before the forecast window.}
+  \caption{The largest flare among the test samples without missing or blank images. Magnetogram (top) and the 131\,\AA{} channel (bottom) at the four moments before the forecast window.}
   \label{fig:sample}
 \end{figure*}
 
@@ -45,5 +45,6 @@ inconsistencies between flare sources are known to affect trained models~\cite{h
 \texttt{peak\_flux} $\geq 10^{-5}$, and repeat the main result with both other lines: \res{nTestMListed} test samples reach class M on the scale of the time and
 \res{nTestMToday} on today's.
 
-\paragraph{Clipped magnetograms.} The images use fixed limits for each channel, so they can be compared with each other, but the magnetogram is clipped at
-$\pm$250\,G and stored in 8 bits. The cores of sunspots are saturated.
+\paragraph{Clipped and blank images.} The images use fixed limits for each channel, so they can be compared with each other, but the magnetogram is clipped at
+$\pm$250\,G and stored in 8 bits. The cores of sunspots are saturated. Some files exist but show nothing: \res{blankTrain} images in \res{blankSamplesTrain} training samples and \res{blankTest} images in
+\res{blankSamplesTest} test samples are blank. We left them in, as a user of the benchmark would.

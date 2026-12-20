@@ -1,3 +1,17 @@
-\section{Limitations}\label{sec:limitations}
+\section{Limitations}\label{sec:limits}
 
-\draftnote{one paragraph per limitation with a run-in heading.}
+\paragraph{A small test set.} \res{nTestMRegions} regions with strong flares cannot resolve differences of a few hundredths in AUC. ``Undecided'' does not mean ``equal''.
+
+\paragraph{A selected test set.} Test regions were sampled by flare class. AUC and TSS do not depend on the base rate as such, but they do depend on which quiet regions are included. None of
+these numbers is the skill of a daily forecast.
+
+\paragraph{No flare history.} We did not use earlier flares of a region as a predictor. Persistence is a strong baseline~\cite{francisco2025,camporeale2025} and could beat every
+model here.
+
+\paragraph{Plain networks, small images.} We trained one small architecture for \res{epochs} epochs on images shrunk to 128 pixels. Larger networks, full resolution or pretraining on
+solar images could do better. Higher scores have been reported on this dataset under other protocols~\cite{alatoom2026}.
+
+\paragraph{Clipped data.} Magnetograms clipped at $\pm$250\,G hide the strongest fields. Physical measurements from the original data, such as those used by Bobra and Couvidat~\cite{bobra2015}, may be
+stronger than our proxies.
+
+\paragraph{One solar cycle.} All samples are from 2012 to 2017, the peak and decline of one cycle.

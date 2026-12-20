@@ -1,29 +1,71 @@
 \section{Results}\label{sec:results}
 
-\draftnote{one subsection per hypothesis; every number is a macro.}
-
 \begin{ppkeybox}[Key result]
-\small One or two sentences with the main number.
+\small The network with all images separates strong-flare samples with an AUC of \res{aucMAll}. Logistic regression on simple measurements reaches \res{aucMNum}, and one
+number, the length of the line between strong opposite polarities, reaches \res{one}. On \res{nTestMRegions} test regions with strong flares these cannot be told
+apart. On \res{nTrainMRegions} training regions, out of fold, the network leads the fitted measurements by \res{oofDiffNum}.
 \end{ppkeybox}
 
-\begin{figure}[t]
+\begin{table*}[t]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/example.pdf}
-  \caption{Single-column figure (3.5\,in wide when generated). Use figure* at 80 to 95\% of the text width for wide figures, and define figure*/table* one page before the text that discusses them.}
-  \label{fig:example}
-\end{figure}
+  \caption{Test results for class M or above, with 95\% intervals over active regions. BSS is measured against the test set's own base rate. MAE is the official score,
+  in $10^{-5}$\,W/m$^2$.}
+  \label{tab:main}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Model & AUC & TSS & BSS & MAE \\
+    \midrule
+    \tablerows{generated/table_main}
+    \bottomrule
+  \end{tabular}
+\end{table*}
 
 \begin{table}[t]
   \centering
-  \caption{Hypotheses and outcomes. Tint every other row with \texttt{\textbackslash pprowtint}.}
+  \caption{The five hypotheses, fixed before training. H2 to H4 are differences in AUC for class M or above and need at least 0.02. H5 is the mean forecast minus the
+  observed share, in points.}
   \label{tab:verdicts}
-  \small
-  \begin{tabular}{@{}llc@{}}
+  \footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lp{0.36\linewidth}lp{0.2\linewidth}@{}}
     \toprule
-    & Claim & Supported \\
+    & Claim & Estimate & Verdict \\
     \midrule
-    H1 & First claim & yes \\
-    \pprowtint H2 & Second claim & no \\
+    H1 & Skill without an MAE gain of 5\% & gain \res{maeGainNum}\% & not supported \\
+    \pprowtint H2 & Network beats magnetic numbers & \res{hTwo} [\res{hTwoLo}, \res{hTwoHi}] & not supported, undecided \\
+    H3 & More channels help & \res{hThree} [\res{hThreeLo}, \res{hThreeHi}] & not supported, undecided \\
+    \pprowtint H4 & Earlier moments help & \res{hFour} [\res{hFourLo}, \res{hFourHi}] & not supported, 0.02 ruled out \\
+    H5 & Training odds are too low & \res{gapAll} [\res{gapAllLo}, \res{gapAllHi}] & supported \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/fig_metric.pdf}
+  \caption{The same forecasts under the official score (left) and a skill score (right). Dashed lines mark the constant.}
+  \label{fig:metric}
+\end{figure*}
+
+\paragraph{Every model beats guessing.} All four trained models have a TSS of \res{tssMNum} to \res{tssMLast}, with intervals far above zero (\cref{tab:main}). The calibrated
+probabilities beat the base rate too: the BSS of the full network is \res{bssMAll} (\res{bssMAllLo} to \res{bssMAllHi}).
+
+\paragraph{The official score moves little (H1).} Samples of class M or above cause \res{maeShareM}\% of the constant's error. The trained models lower the MAE by \res{maeGainMag} to \res{maeGainNum}\%,
+while the TSS goes from zero to above 0.5 (\cref{fig:metric}). H1 predicted a gain below 5\%, so it is not supported: the official score does see some
+of the skill. Its intervals are so wide that it can hardly rank models.
+
+\paragraph{Network against magnetic numbers (H2).} The difference is \res{hTwo}, with an interval from \res{hTwoLo} to \res{hTwoHi}. The test set neither shows a lead of the network nor
+excludes one of 0.02.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_differences.pdf}
+  \caption{AUC gained by the full network over each alternative on the test set, with paired 95\% intervals.}
+  \label{fig:diff}
+\end{figure}
+
+\paragraph{Channels and moments (H3, H4).} Adding nine channels to the magnetogram gives \res{hThree} (\res{hThreeLo} to \res{hThreeHi}), which is undecided. Adding the three earlier moments gives \res{hFour},
+and the interval rules out a gain of 0.02 (\cref{fig:diff}). One look ten minutes before the window is as good as four over 12 hours.
+
+\paragraph{Odds do not transfer (H5).} Probabilities calibrated on the training regions average \res{meanPAll}\% on the test set, where \res{nTestMShare}\% of the samples reach class M. The gap of
+\res{gapAll} points is what one expects from a test set sampled to be stormier (\cref{fig:rel}). A probability learned on one mix of regions should not be read as a probability on another.

@@ -1,3 +1,52 @@
-\section{Ablations and analysis}\label{sec:analysis}
+\section{Exploratory analysis}\label{sec:analysis}
 
-\draftnote{one paragraph per ablation with a short bold run-in heading.}
+These checks were added after the verdicts were known and change none of them.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/fig_auc.pdf}
+  \caption{AUC for class M or above on the test set (left) and out of fold on the training regions (right), with 95\% intervals over regions. The single number is the length of the
+  line between strong opposite polarities, used without fitting.}
+  \label{fig:auc}
+\end{figure*}
+
+\paragraph{More regions, a clearer picture.} The training set has \res{nTrainMRegions} regions with strong flares, about five times as many as the test set. Out of fold, the full network reaches \res{oofAll} and the
+magnetic numbers \res{oofNum}, a difference of \res{oofDiffNum} (\res{oofDiffNumLo} to \res{oofDiffNumHi}). The other channels add \res{oofDiffMag} to the magnetogram (\res{oofDiffMagLo} to
+\res{oofDiffMagHi}), and the earlier moments again add nothing (\res{oofDiffLast}, \res{oofDiffLastLo} to \res{oofDiffLastHi}). Model settings were chosen on these regions, which flatters all
+models somewhat. We read this as evidence that the AIA images carry extra information, and that the test set is too small to confirm it.
+
+\paragraph{One number.} We ranked the 65 measurements by their AUC on the training regions, without fitting. The best is the length of the line where strong opposite polarities meet, five hours before the window.
+On the test set it reaches \res{one} (\res{oneLo} to \res{oneHi}), \res{allMinusOne} below the full network (\res{allMinusOneLo} to \res{allMinusOneHi}). Out of fold the network leads it by \res{oofDiffOne}
+(\cref{fig:auc}). The measure follows Schrijver's observation that large flares come from regions with such lines~\cite{schrijver2007}.
+
+\begin{table*}[t]
+  \centering
+  \caption{Other targets and units, AUC on the test set with 95\% intervals. ``Listed'': class M as listed at the time. ``Today'': class M on today's GOES scale. ``Region'': one vote per
+  region.}
+  \label{tab:checks}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Model & Class C or above & Listed & Today & Region \\
+    \midrule
+    \tablerows{generated/table_checks}
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\paragraph{Sensitivity.} Moving the class M line to the scale of the time or to today's changes the AUC of the full network to \res{aucListedAll} and \res{aucTodayAll}. The close scores of the models remain
+(\cref{tab:checks}). Treating samples as independent would shrink its interval from a width of \res{widthRegionAll} to \res{widthSampleAll}, less than half.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/fig_reliability.pdf}
+  \caption{Forecast probability of class M or above against the share that flared, full network. Groups with fewer than eight samples are left out.}
+  \label{fig:rel}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/fig_errors.pdf}
+  \caption{The two most confident false alarms and the two strong flares given the lowest odds by the full network, one sample per region, at the last moment before the window.}
+  \label{fig:errors}
+\end{figure*}

@@ -1,11 +1,18 @@
 \section{Introduction}\label{sec:intro}
 
-\draftnote{problem, gap, question, contributions as a numbered list, paper outline.}
+A solar flare can disturb radio links within minutes, so a useful warning has to come before the flare~\cite{leka2019}. The Solar Dynamics Observatory~\cite{pesnell2012}
+images the whole Sun around the clock, and deep networks promise to find the warning signs in these images. SDOBenchmark~\cite{sdobenchmark2018} makes the
+task accessible: given images of one active region from the last 12 hours, predict its peak X-ray flux in the next 24.
 
-Problem and why it matters. What existing work needs that this setting lacks. The question.
+The benchmark's own results raise a question. Its official score is the mean absolute error (MAE) of the flux. Always answering with the same small B5 flare gives
+\res{maeConstant}$\times10^{-5}$\,W/m$^2$, while the published network is listed at $3.6\times10^{-5}$ with a true skill statistic of 0.45. By one score the network is worse than
+a constant; by the other it has skill. What does a flare network add over guessing, and over the magnetic measurements that forecasters have used for years~\cite{schrijver2007}?
 
-Our contributions are:
+We answer this with a deliberately plain experiment. Our contributions are:
 \begin{enumerate}[label=(\roman*)]
-  \item first contribution;
-  \item second contribution, including negative results.
+  \item a comparison of a constant, magnetic measurements and image networks on the same folds, with hypotheses fixed in advance and paired intervals over active regions;
+  \item ablations that remove the AIA channels and the earlier moments;
+  \item an exploratory result that one unfitted magnetic number is level with a network that reads 40 images on the test set, and that the network leads on the larger training pool;
+  \item an audit of the labels, which were corrected with the calibration factor of the wrong X-ray channel;
+  \item one public notebook that reproduces every number and figure, and a browser game in which readers forecast against the model.
 \end{enumerate}
