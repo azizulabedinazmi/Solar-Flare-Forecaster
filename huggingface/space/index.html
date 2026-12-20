@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Flare Forecaster: can you beat the model?</title>
+<meta name="description" content="Ten real regions of the Sun. Will each one throw a strong flare in the next 24 hours? Make your call, then see what the Sun did.">
+<meta property="og:title" content="Can you forecast a solar flare better than AI?">
+<meta property="og:description" content="Ten real regions of the Sun. Make your call, then see what the Sun did.">
+<meta property="og:image" content="https://huggingface.co/spaces/azizulabedinazmi/solar-flare-forecaster/resolve/main/social_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23120d16'/%3E%3Ccircle cx='16' cy='18' r='8' fill='%23ffb52e'/%3E%3Cpath d='M19 11c1-5 6-6 7-3s-2 5-4 6' fill='none' stroke='%23ff6b3d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root { --ground:#0f0b14; --panel:#1a1421; --line:#3a2f45; --text:#f6f0ea; --soft:#b9aebd; --sun:#ffb52e; --flare:#ff6b3d; --calm:#6fc3e8; color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; background:var(--ground); color:var(--text); font:17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif }
+main { max-width:1080px; margin:0 auto; padding:24px 20px 40px }
+h1 { font-size:clamp(1.6rem, 4vw, 2.3rem); line-height:1.12; margin:0; letter-spacing:-.02em; text-wrap:balance }
+h2 { font-size:1.35rem; line-height:1.25; margin:0; text-wrap:balance }
+p { margin:0 } a { color:var(--sun) } .soft { color:var(--soft) } small, .small { font-size:.88rem }
+header { display:flex; justify-content:space-between; gap:24px; align-items:end; flex-wrap:wrap }
+header p { max-width:56ch; margin-top:8px }
+.score { display:flex; gap:20px; font-variant-numeric:tabular-nums }
+.score div { text-align:right } .score b { display:block; font-size:1.7rem; line-height:1.1 } .score .you b { color:var(--sun) }
+.game { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(290px, 1fr); gap:32px; margin-top:24px; align-items:start }
+.stage { position:relative; aspect-ratio:1; max-height:72vh; margin:auto; width:min(100%, 72vh); background:#000; border-radius:12px; overflow:hidden }
+.stage canvas { width:100%; height:100%; display:block }
+.clock { position:absolute; left:12px; bottom:10px; padding:3px 10px; border-radius:6px; background:#000b; font-size:.9rem; font-variant-numeric:tabular-nums }
+.tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:12px }
+button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer; padding:10px 8px; min-height:44px }
+button:hover { border-color:var(--soft) } button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offset:2px }
+.tabs button { font-size:.86rem; line-height:1.2 } .tabs button[aria-pressed=true] { background:var(--text); color:var(--ground); border-color:var(--text); font-weight:600 }
+.time { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; margin-top:12px } .time button { min-width:76px } input[type=range] { width:100%; accent-color:var(--sun) }
+.side { display:grid; gap:18px }
+.hint { padding-left:14px; border-left:3px solid var(--line); color:var(--soft); font-size:.94rem; min-height:4.5em }
+.calls { display:grid; grid-template-columns:1fr 1fr; gap:10px } .calls button { padding:16px 10px; font-weight:650; font-size:1.05rem }
+.calls .yes { background:var(--flare); color:#210a02; border-color:var(--flare) } .calls .no { background:var(--calm); color:#04202d; border-color:var(--calm) }
+.calls button:hover { filter:brightness(1.1) }
+.go { background:var(--sun); color:#261700; border-color:var(--sun); font-weight:650; padding:14px 20px }
+.result { display:grid; gap:16px } .result h2 span { color:var(--flare) } .result.quiet h2 span { color:var(--calm) }
+.scale { position:relative; height:44px; margin-top:4px } .scale i { position:absolute; left:0; right:0; top:10px; height:8px; border-radius:4px; background:linear-gradient(90deg, #35566a, #6fc3e8 40%, #ffb52e 66%, #ff6b3d 82%, #fff) }
+.scale b { position:absolute; top:3px; width:6px; height:22px; margin-left:-3px; border-radius:3px; background:#fff; box-shadow:0 0 0 3px var(--ground); transition:left .9s cubic-bezier(.2,.8,.2,1) }
+.scale span { position:absolute; top:24px; font-size:.8rem; color:var(--soft); translate:-50% 0 }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums } td { padding:7px 0; border-top:1px solid var(--line) } td:last-child { text-align:right; font-weight:600 }
+.right { color:#8fe0a8 } .wrong { color:#ff9d8a }
+.dots { display:flex; gap:6px } .dots i { width:100%; height:5px; border-radius:3px; background:var(--line) } .dots i.right { background:#8fe0a8 } .dots i.wrong { background:#ff9d8a } .dots i.now { background:var(--text) }
+footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); display:grid; gap:8px; max-width:80ch }
+[hidden] { display:none !important }
+@media (max-width:820px) { .game { grid-template-columns:1fr; gap:20px } .stage { width:min(100%, 38vh) } .hint { min-height:0 } main { padding:16px 16px 32px } header { gap:12px } header p { font-size:.95rem; margin-top:4px } .score { width:100% } .score div { display:flex; gap:6px; align-items:baseline } .score b { font-size:1.2rem } .tabs button { padding:6px 4px } }
+@media (prefers-reduced-motion:reduce) { .scale b { transition:none } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Can you call a solar flare?</h1>
+  <p class="soft">Ten real regions of the Sun, photographed by NASA. Will each one throw a strong flare in the next 24 hours?</p></div>
+  <div class="score" aria-live="polite"><div class="you"><b id="you">0</b><span class="small soft">you</span></div><div><b id="model">0</b><span class="small soft">model</span></div><div><b id="never">0</b><span class="small soft">always “no”</span></div></div>
+</header>
+
+<div class="game">
+  <section aria-label="Images of the region">
+    <div class="stage"><canvas id="view" width="512" height="512" role="img" aria-label="Solar region"></canvas><div class="clock" id="clock"></div></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="time"><button id="play">Pause</button><input id="moment" type="range" min="0" max="3" step="1" value="0" aria-label="Moment"></div>
+  </section>
+
+  <section class="side" id="side">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div id="ask" class="side">
+      <div><p class="small soft" id="round"></p><h2 id="question" tabindex="-1">Will this region throw a strong flare in the next 24 hours?</h2></div>
+      <p class="hint" id="hint"></p>
+      <div class="calls"><button class="yes" data-call="1">Strong flare</button><button class="no" data-call="0">No strong flare</button></div>
+      <p class="small soft">Strong means class M or X: big enough to black out some radio on Earth's day side.</p>
+    </div>
+    <div id="answer" class="result" hidden>
+      <h2 id="truth" tabindex="-1"></h2>
+      <div class="scale" aria-hidden="true"><i></i><b id="mark" style="left:0"></b><span style="left:30%">B</span><span style="left:50%">C</span><span style="left:70%">M</span><span style="left:90%">X</span></div>
+      <table><tbody id="compare"></tbody></table>
+      <p class="small soft" id="when"></p>
+      <button class="go" id="next">Next region</button>
+    </div>
+    <div id="end" class="result" hidden>
+      <h2 id="final" tabindex="-1"></h2>
+      <p id="moral"></p>
+      <div class="calls"><button class="go" id="share">Share my score</button><button id="again">Play again</button></div>
+      <p class="small soft" id="shared" role="status"></p>
+    </div>
+  </section>
+</div>
+
+<footer class="small soft">
+  <p>The regions are test samples the model never trained on. A fixed random draw picked them, not the model's score: a third had a strong flare, far more than on a normal day. The forecasts were computed in the notebook.</p>
+  <p><b>This is a research project, not a warning service.</b> For real forecasts see <a href="https://www.swpc.noaa.gov/">NOAA's Space Weather Prediction Center</a>.</p>
+  <p><a href="https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster">Notebook</a> · <a href="https://github.com/azizulabedinazmi/Solar-Flare-Forecaster">Paper and code</a> · By <a href="https://orcid.org/0009-0003-5269-6900">Azizul Abedin Azmi</a>. Images: NASA/SDO and the AIA and HMI teams, from <a href="https://i4ds.github.io/SDOBenchmark/">SDOBenchmark</a> (FHNW).</p>
+</footer>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id)
+const ROUNDS = 10
+const LOOK = {
+  magnetogram: ['Magnetic field', 'White and black are opposite magnetic poles. Look for spots where strong white and strong black press against each other. Big flares tend to start there.', [[0,0,0],[128,128,128],[255,255,255]]],
+  '171': ['Loops, 171 Å', 'Gas at about 600,000 °C, held in magnetic loops. Tangled, sheared loops store more energy than neat arches.', [[0,0,0],[150,95,10],[255,200,70],[255,250,220]]],
+  '131': ['Hot gas, 131 Å', 'This filter lights up for gas at about 10 million °C. Bright knots may be small flares already under way.', [[0,0,0],[0,90,100],[90,205,205],[240,255,255]]],
+  '304': ['Surface, 304 Å', 'Cooler gas just above the surface. Dark threads are filaments, which can erupt.', [[0,0,0],[130,25,10],[245,110,45],[255,235,200]]],
+}
+const data = await fetch('rounds.json').then(r => r.json())
+const view = $('view').getContext('2d', { willReadFrequently: true })
+let deck, at, score, channel, moment = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, drawId = 0
+const cache = new Map()
+
+const table = stops => Array.from({ length: 256 }, (_, v) => {
+  const p = v / 255 * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(p))
+  return stops[i].map((a, k) => a + (stops[i + 1][k] - a) * (p - i))
+})
+const tables = Object.fromEntries(Object.entries(LOOK).map(([k, v]) => [k, table(v[2])]))
+
+const load = async (round, ch) => {
+  const key = `${round.id}_${ch}`
+  if (!cache.has(key)) cache.set(key, (async () => {
+    const im = new Image(); im.src = `images/${key}.jpg`; await im.decode()
+    const c = new OffscreenCanvas(1024, 256), g = c.getContext('2d'); g.drawImage(im, 0, 0)
+    const px = g.getImageData(0, 0, 1024, 256), lut = tables[ch]
+    for (let i = 0; i < px.data.length; i += 4) { const t = lut[px.data[i]]; px.data[i] = t[0]; px.data[i + 1] = t[1]; px.data[i + 2] = t[2] }
+    g.putImageData(px, 0, 0)
+    return c
+  })())
+  return cache.get(key)
+}
+const draw = async () => {
+  const id = ++drawId, strip = await load(deck[at], channel)
+  if (id !== drawId) return
+  view.drawImage(strip, moment * 256, 0, 256, 256, 0, 0, 512, 512)
+  $('clock').textContent = `${data.moments[moment]} before`
+  $('moment').value = moment
+  $('moment').setAttribute('aria-valuetext', `${data.moments[moment]} before the forecast window`)
+}
+const pick = ch => {
+  channel = ch
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.channel === ch)
+  $('hint').textContent = LOOK[ch][1]
+  draw()
+}
+const setPlaying = on => { playing = on; $('play').textContent = on ? 'Pause' : 'Play' }
+const show = id => { for (const k of ['ask', 'answer', 'end']) $(k).hidden = k !== id }
+const dots = () => { [...$('dots').children].forEach((d, i) => d.className = score.marks[i] ?? (i === at ? 'now' : '')) }
+
+const start = () => {
+  deck = data.rounds.map(r => [Math.random(), r]).sort((a, b) => a[0] - b[0]).slice(0, ROUNDS).map(p => p[1])
+  at = 0; score = { you: 0, model: 0, never: 0, marks: [] }
+  $('dots').replaceChildren(...deck.map(() => document.createElement('i')))
+  totals(); ask()
+}
+const totals = () => { for (const k of ['you', 'model', 'never']) $(k).textContent = score[k] }
+const ask = focus => {
+  $('round').textContent = `Region ${at + 1} of ${ROUNDS}`
+  moment = 0; show('ask'); dots(); pick('magnetogram')
+  if (focus) { $('question').focus({ preventScroll: true }); if (innerWidth <= 820) $('view').scrollIntoView({ block: 'start' }) }
+  if (deck[at + 1]) load(deck[at + 1], 'magnetogram')
+}
+const row = (who, call, truth, note = '') => {
+  const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td')
+  a.textContent = who + note; b.textContent = (call ? 'Strong flare' : 'No strong flare') + (call === truth ? ' ✓' : ' ✗'); b.className = call === truth ? 'right' : 'wrong'
+  tr.append(a, b); return tr
+}
+const reveal = call => {
+  const r = deck[at]
+  score.you += call === r.strong; score.model += r.call === r.strong; score.never += r.strong === 0
+  score.marks[at] = call === r.strong ? 'right' : 'wrong'
+  totals(); dots(); show('answer')
+  $('answer').classList.toggle('quiet', !r.strong)
+  const big = document.createElement('span'); big.textContent = r.flux < 1e-8 ? 'no flare on record' : `${/^[MXA]/.test(r.name) ? 'an' : 'a'} ${r.name} flare`
+  $('truth').replaceChildren(call === r.strong ? 'You called it: ' : 'Not this time: ', big, '.')
+  $('mark').style.left = '0%'
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('mark').style.left = `${Math.max(2, Math.min(99, (Math.log10(r.flux) + 8) * 20))}%` }))
+  const odds = r.odds < .01 ? 'under 1%' : `${Math.round(r.odds * 100)}%`
+  $('compare').replaceChildren(row('You', call, r.strong), row('Model', r.call, r.strong, `, odds ${odds}`))
+  $('when').textContent = `Active region ${r.region}, the 24 hours from ${new Date(r.window.replace('Z', ':00Z')).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' })} UT.`
+  $('next').textContent = at + 1 < ROUNDS ? 'Next region' : 'See the result'
+  $('truth').focus({ preventScroll: true })
+  if (innerWidth <= 820) $('side').scrollIntoView({ block: 'nearest' })
+}
+const finish = () => {
+  show('end')
+  const { you, model, never } = score
+  $('final').textContent = `You ${you}, model ${model}, always “no” ${never}.`
+  const beat = you > model ? 'You beat the model.' : you === model ? 'You tied with the model.' : 'The model did better this time.'
+  $('moral').textContent = `${beat} ${never >= Math.max(you, model) ? 'Saying “no” every time was at least as good, which is why a forecast has to be judged against guessing.' : 'Ten regions are few, so luck plays a large part. The paper uses 91 regions, and even that leaves wide error bars.'}`
+  $('shared').textContent = ''
+  $('final').focus({ preventScroll: true })
+}
+
+$('tabs').append(...data.channels.map(ch => { const b = document.createElement('button'); b.textContent = LOOK[ch][0]; b.dataset.channel = ch; b.onclick = () => pick(ch); return b }))
+document.querySelectorAll('[data-call]').forEach(b => b.onclick = () => reveal(+b.dataset.call))
+$('next').onclick = () => { if (++at < ROUNDS) ask(true); else { at = ROUNDS - 1; finish() } }
+$('again').onclick = start
+$('play').onclick = () => setPlaying(!playing)
+$('moment').oninput = e => { setPlaying(false); moment = +e.target.value; draw() }
+$('share').onclick = async () => {
+  const url = 'https://huggingface.co/spaces/azizulabedinazmi/solar-flare-forecaster'
+  const text = `☀️ I called ${score.you} of ${ROUNDS} solar flares. The AI got ${score.model}, always saying “no” got ${score.never}. Can you beat that?`
+  try {
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text, url })
+    else { await navigator.clipboard.writeText(`${text} ${url}`); $('shared').textContent = 'Copied. Paste it anywhere.' }
+  } catch (e) { if (e.name !== 'AbortError') $('shared').textContent = `${text} ${url}` }
+}
+setPlaying(playing)
+setInterval(() => { if (playing && !document.hidden) { moment = (moment + 1) % 4; draw() } }, 900)
+start()
+</script>
+</body>
+</html>

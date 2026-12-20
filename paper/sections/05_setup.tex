@@ -1,0 +1,16 @@
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Folds.} The training regions are split into five folds, balanced by the strongest flare of each region. Samples of one region never
+cross folds, since neighbouring samples are nearly copies and would inflate the scores~\cite{ahmadzadeh2019,kapoor2023}. Each network is trained
+on every fold with three seeds. All choices use out-of-fold forecasts. The test forecast averages the seeds and the five fold models.
+
+\paragraph{Scores.} The main score is the ROC AUC for class M or above, which needs no threshold and does not depend on the base rate. The true skill
+statistic (TSS) uses the threshold with the best out-of-fold TSS. The Brier skill score (BSS)~\cite{brier1950} compares calibrated
+probabilities with the test set's own base rate; calibration is a logistic curve fitted on out-of-fold forecasts. The MAE of the flux is the
+official score.
+
+\paragraph{Intervals.} All intervals are 95\% percentile intervals from 10,000 bootstrap samples of the \res{nTestRegions} test
+\emph{regions}, with the same resamples for every model, so that differences are paired.
+
+\paragraph{Hypotheses.} Five hypotheses with pass rules were committed to the project repository before any network was trained (\cref{tab:verdicts}). H2 to H4
+need an AUC gain of at least 0.02 with an interval above zero.

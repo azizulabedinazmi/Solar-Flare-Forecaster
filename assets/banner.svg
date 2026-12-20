@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
+<title id="t">Solar Flare Forecaster</title>
+<desc id="d">Animated banner: a glowing Sun with magnetic loops. One loop brightens and the X-ray curve below it jumps.</desc>
+<defs>
+<radialGradient id="sun" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb52e"/><stop offset=".8" stop-color="#d9481c"/><stop offset="1" stop-color="#7a1d12"/></radialGradient>
+<radialGradient id="halo"><stop offset=".55" stop-color="#ff8a2b" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient>
+<radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ff6b3d" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="1200" height="320" rx="16"/></clipPath>
+</defs>
+<style>text{font-family:'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.spark{animation:s 7s infinite;transform-origin:868px 92px}.loop{animation:l 7s infinite}.curve{stroke-dasharray:640;animation:c 7s linear infinite}@keyframes s{0%,42%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:1}75%,100%{transform:scale(1.25);opacity:0}}@keyframes l{0%,35%{stroke:#ffcf70}50%{stroke:#fff}80%,100%{stroke:#ffcf70}}@keyframes c{0%{stroke-dashoffset:640}85%,100%{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.spark,.loop,.curve{animation:none}}</style>
+<g clip-path="url(#c)"><rect width="1200" height="320" fill="#0f0b14"/>
+<circle cx="1010" cy="190" r="270" fill="url(#halo)"/><circle cx="1010" cy="190" r="170" fill="url(#sun)"/>
+<g fill="none" stroke-width="3.5" stroke-linecap="round"><path class="loop" d="M886 80C852 22 930 -8 934 42M880 94C828 40 884 -26 946 30M902 66C884 34 918 18 922 46" stroke="#ffcf70"/></g>
+<g fill="#5c1a10" opacity=".75"><ellipse cx="926" cy="120" rx="17" ry="10" transform="rotate(-35 926 120)"/><ellipse cx="954" cy="104" rx="8" ry="5" transform="rotate(-35 954 104)"/></g>
+<circle class="spark" cx="868" cy="92" r="72" fill="url(#spark)" opacity=".85"/>
+<text x="56" y="112" font-size="54" font-weight="700" fill="#fff">Solar Flare Forecaster</text>
+<text x="58" y="158" font-size="24" fill="#ffb52e">Does it beat guessing?</text>
+<text x="58" y="188" font-size="16" fill="#b9aebd">1,182 active regions, 10 channels, one notebook</text>
+<path d="M58 282H640" stroke="#3a2f45"/><path class="curve" d="M58 270L110 268L150 271L200 264L240 268L290 262L330 265L345 222L362 246L392 260L440 264L505 262L528 206L548 240L585 258L640 264" fill="none" stroke="#ff6b3d" stroke-width="2.5" stroke-linejoin="round"/>
+</g></svg>

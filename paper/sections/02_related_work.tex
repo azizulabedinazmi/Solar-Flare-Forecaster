@@ -1,0 +1,23 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Forecasting flares.} Large flares start in regions where strong opposite magnetic polarities meet along a sharp
+line~\cite{schrijver2007}. Numbers that describe this pattern feed statistical and machine learning
+forecasts~\cite{bobra2015,nishizuka2018}, and later networks read the magnetograms directly~\cite{huang2018}. Community comparisons
+found no single winner~\cite{barnes2016,leka2019}, and for class M and above none of the methods in the first comparison was
+substantially better than climatology~\cite{barnes2016}.
+
+\paragraph{Baselines and scores.} Two recent studies compare established forecasts with cheap ones. The official NOAA
+forecast did not outperform persistence, climatology and simple statistical models over 26 years~\cite{camporeale2025}. An
+independent evaluation of NASA and IBM's Surya model reports that cheap baselines match it, and that its intervals are very wide once
+the correlation in time is respected~\cite{yildirim2026}. Francisco et al.\ show that models with state-of-the-art scores explain
+about as much as persistence~\cite{francisco2025}. Bloomfield et al.\ argued for the true skill statistic as the common
+score~\cite{bloomfield2012}. Our study brings the same questions to a public image benchmark, with regions as the unit of evidence.
+
+\paragraph{SDOBenchmark.} The dataset~\cite{sdobenchmark2018} has been used for residual networks on HMI patches, where magnetograms
+were more useful than AIA images~\cite{yun2024}, for
+anomaly detection~\cite{srisukhawasu2025}, for the fusion of ten channels in the frequency domain, with a TSS of 0.50 and an AUC of
+0.75~\cite{sawalha2026}, and for a vision transformer with a TSS of 0.81 under aggregation at the level of active
+regions~\cite{alatoom2026}. A study with the same ten channels also found magnetograms the most useful input~\cite{popowicz2025}. These scores use different targets, splits and aggregation, so we do not rank
+them against ours. We found no earlier study of this dataset that reports intervals over active regions next to a baseline built from simple
+magnetogram numbers. SuryaBench~\cite{roy2025suryabench} offers a larger flare task on full-disk images and is the natural
+next step.

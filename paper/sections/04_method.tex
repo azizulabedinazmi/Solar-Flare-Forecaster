@@ -1,0 +1,22 @@
+\section{Method}\label{sec:method}
+
+\paragraph{Constant.} The benchmark's baseline always answers $5.29\times10^{-7}$\,W/m$^2$, a B5 flare.
+
+\paragraph{Magnetic numbers.} We measure 13 numbers on each magnetogram and continuum image: total flux, flux of the weaker polarity, balance of
+the polarities, area of strong and of saturated field, spread, two gradient measures, length of the line where strong opposite polarities meet and the field
+around it (after Schrijver~\cite{schrijver2007}), spot and umbra area, and the share of the image on the disk. The four moments and the change
+from first to last give 65 inputs. We fit logistic regression and gradient boosting with three settings each. Out-of-fold AUC chose
+the following one: \res{bestSmall}. Because of the clipping, these numbers are proxies for physical quantities.
+
+\paragraph{Image networks.} A ResNet-18~\cite{he2015resnet} with ImageNet weights~\cite{wightman2021} reads each moment at 128\,$\times$\,128 pixels. A
+small head joins the four feature vectors. We train three versions: all ten channels and four moments, the magnetogram at four moments, and
+ten channels at the last moment only.
+
+\paragraph{Outputs.} Every model gives the probability of class M or above, the probability of class C or above, and the base-10 logarithm of the flux. The
+last is trained with absolute error, so it estimates the conditional median. The median is unchanged by the logarithm and is the forecast that minimises the
+MAE of the flux, which gives every model a fair chance at the official score.
+
+\paragraph{Training.} \res{epochs} epochs of AdamW~\cite{loshchilov2017adamw} in PyTorch~\cite{paszke2019pytorch}, batch size 48, weight decay 0.05,
+one-cycle learning rate, vertical flips as the only augmentation, because the dataset's authors warn that others alter the physics. The peak learning rate was chosen for each network from three values by the loss on
+two held-out folds: \res{lrAll} (all images), \res{lrMag} (magnetogram) and \res{lrLast} (last moment). A missing image is
+replaced by the nearest available moment of the same channel.

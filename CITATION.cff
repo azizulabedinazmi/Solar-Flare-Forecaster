@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below and credit Azizul Abedin Azmi."
+type: software
+title: "Solar Flare Forecaster: an honest test of solar flare forecasting from images"
+authors:
+  - family-names: "Azmi"
+    given-names: "Azizul Abedin"
+    orcid: "https://orcid.org/0009-0003-5269-6900"
+version: 1.0.0
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/azizulabedinazmi/Solar-Flare-Forecaster"
+url: "https://github.com/azizulabedinazmi/Solar-Flare-Forecaster"
+keywords:
+  - solar flares
+  - space weather
+  - forecast verification
+  - baselines
+  - calibration
+  - Solar Dynamics Observatory
+references:
+  - type: data
+    title: "SDOBenchmark"
+    authors:
+      - family-names: "Bolzern"
+        given-names: "Roman"
+      - family-names: "Aerni"
+        given-names: "Michael"
+    year: 2018
+    url: "https://i4ds.github.io/SDOBenchmark/"

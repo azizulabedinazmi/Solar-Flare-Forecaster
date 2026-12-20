@@ -1,0 +1,49 @@
+\section{Data}\label{sec:data}
+
+SDOBenchmark~\cite{sdobenchmark2018} holds images of active regions taken by the Solar Dynamics Observatory~\cite{pesnell2012} from 2012 to 2017.
+A sample has up to 40 images of 256\,$\times$\,256 pixels: eight channels of the Atmospheric Imaging Assembly~\cite{lemen2012} and the
+magnetogram and continuum image of the Helioseismic and Magnetic Imager~\cite{scherrer2012}, at 12\,h, 5\,h, 1.5\,h and 10\,min before a 24-hour window
+(\cref{fig:sample}). The label is the peak X-ray flux in that window. Training and test regions are disjoint (\cref{tab:data}).
+
+\begin{table}[t]
+  \centering
+  \caption{The two splits. ``No flare'' counts samples with the placeholder label $10^{-9}$\,W/m$^2$.}
+  \label{tab:data}
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    & Training & Test \\
+    \midrule
+    Samples & \res{nTrainSamples} & \res{nTestSamples} \\
+    \pprowtint Active regions & \res{nTrainRegions} & \res{nTestRegions} \\
+    Samples with all 40 images & \res{nTrainComplete} & \res{nTestComplete} \\
+    \pprowtint No flare & \res{nTrainQuiet} & \res{nTestQuiet} \\
+    Class C or above & \res{nTrainCOrAbove} & \res{nTestCOrAbove} \\
+    \pprowtint Class M or above & \res{nTrainMOrAbove} & \res{nTestMOrAbove} \\
+    \quad from regions & \res{nTrainMRegions} & \res{nTestMRegions} \\
+    \pprowtint Share of class M or above & \res{nTrainMShare}\% & \res{nTestMShare}\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig_sample.pdf}
+  \caption{The test sample with the largest flare. Magnetogram (top) and the 131\,\AA{} channel (bottom) at the four moments before the forecast window.}
+  \label{fig:sample}
+\end{figure*}
+
+\paragraph{Different base rates.} The authors chose test regions by flare class so that strong flares are represented. Class M or above makes up
+\res{nTestMShare}\% of the test samples and \res{nTrainMShare}\% of the training samples. The \res{nTestMOrAbove} strong test samples come from
+only \res{nTestMRegions} regions.
+
+\paragraph{A wrong calibration factor in the labels.} Before GOES-16, operational X-ray fluxes carried scaling factors that have since been
+removed. The public code of the dataset undoes this by dividing the catalogue flux by 0.85. According to NOAA, 0.85 was the factor of the
+XRS-A channel; the factor of XRS-B, the channel that defines flare classes, was 0.7~\cite{noaaxrs2025}. The labels therefore lie on neither the
+scale of the time nor today's scale. A flare listed as C8.5 becomes M1 in the dataset, while on today's scale the line falls at a listed C7. Such
+inconsistencies between flare sources are known to affect trained models~\cite{hu2025defects}. We keep the rule of the dataset's scoring code,
+\texttt{peak\_flux} $\geq 10^{-5}$, and repeat the main result with both other lines: \res{nTestMListed} test samples reach class M on the scale of the time and
+\res{nTestMToday} on today's.
+
+\paragraph{Clipped magnetograms.} The images use fixed limits for each channel, so they can be compared with each other, but the magnetogram is clipped at
+$\pm$250\,G and stored in 8 bits. The cores of sunspots are saturated.

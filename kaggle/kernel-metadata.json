@@ -1,0 +1,22 @@
+{
+  "id": "azizulabedinazmi/solar-flare-forecaster",
+  "title": "Solar Flare Forecaster",
+  "code_file": "solar-flare-forecaster.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "fhnw-i4ds/sdobenchmark"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": [],
+  "keywords": [
+    "astronomy",
+    "computer vision",
+    "gpu"
+  ]
+}
