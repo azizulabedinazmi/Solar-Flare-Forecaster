@@ -100,3 +100,7 @@ One notebook holds all the Python code and writes the app files, figures, result
    channel that defines flare classes. The dataset divided by 0.85, so its labels sit between the scale of the time and today's. The main rule
    (`peak_flux` >= 1e-5, a flare listed as C8.5) stays, because it is the rule of the dataset's scoring code. A second sensitivity check is added:
    M1 on today's scale, a flare listed as C7. No hypothesis changes.
+2. **2026-12-21, after the test set was scored: exploratory checks.** The verdicts were already decided: H5 supported; H1, H2, H3 and H4 not
+   supported. Two questions came from the results. Is the tie between models also there on the 123 strong-flare regions of the training set, out of
+   fold? How far does a single magnetic number get, chosen on the training regions and used without fitting? Both are reported as exploratory,
+   whatever they show, and change no verdict.
