@@ -95,4 +95,8 @@ One notebook holds all the Python code and writes the app files, figures, result
 
 ## Changes after the start
 
-None yet.
+1. **2026-12-20, before any network was trained: the 0.85 factor.** The plan above says the dataset's labels match today's GOES scale. They do
+   not. NOAA's readme for the GOES 8-15 science data says 0.85 was the factor of the XRS-A channel and 0.7 that of XRS-B, the
+   channel that defines flare classes. The dataset divided by 0.85, so its labels sit between the scale of the time and today's. The main rule
+   (`peak_flux` >= 1e-5, a flare listed as C8.5) stays, because it is the rule of the dataset's scoring code. A second sensitivity check is added:
+   M1 on today's scale, a flare listed as C7. No hypothesis changes.
