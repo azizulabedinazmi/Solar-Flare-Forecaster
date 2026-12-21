@@ -71,9 +71,9 @@ the training set. **This is a research project. For real forecasts use [NOAA's S
 The whole study is **one notebook**, [`solar-flare-forecaster.ipynb`](solar-flare-forecaster.ipynb): data checks, training, statistics, figures, the app's data and every number in the paper. Only the
 app's web page lives outside it.
 
-1. Open it [on Kaggle](https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster) and press **Copy & Edit**. The dataset is already attached.
+1. Open it [on Kaggle](https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster) and press **Copy & Edit**. SDOBenchmark and my [trained runs](https://www.kaggle.com/datasets/azizulabedinazmi/solar-flare-forecaster-runs) are already attached.
 2. Choose **GPU T4 x2** and turn the internet on.
-3. Run all cells. The full run took about 1 h 45 min on Kaggle. The numbers here come from that run.
+3. Run all cells. With the trained runs attached, it skips training, finishes in minutes and gives exactly the numbers here. Remove them to train from scratch: about 1 h 45 min on two T4 GPUs.
 
 | Folder | What is in it |
 |---|---|
