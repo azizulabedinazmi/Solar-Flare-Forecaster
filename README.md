@@ -55,7 +55,7 @@ start.
 ## Play against the model
 
 Ten real regions of the Sun. Watch the magnetic field and the hot gas for 12 hours, make your call, then see what the Sun did. The regions come from the test set by a fixed random draw.
-**[Start the game](https://huggingface.co/spaces/azizulabedinazmi/solar-flare-forecaster)**. It runs in your browser, on a phone too.
+**[Open the app](https://huggingface.co/spaces/azizulabedinazmi/solar-flare-forecaster)**. It runs in your browser, on a phone too.
 
 ## Where it fails
 
@@ -68,8 +68,8 @@ the training set. **This is a research project. For real forecasts use [NOAA's S
 
 ## Run it yourself
 
-The whole study is **one notebook**, [`solar-flare-forecaster.ipynb`](solar-flare-forecaster.ipynb): data checks, training, statistics, figures, the game's data and every number in the paper. Only the
-game's web page lives outside it.
+The whole study is **one notebook**, [`solar-flare-forecaster.ipynb`](solar-flare-forecaster.ipynb): data checks, training, statistics, figures, the app's data and every number in the paper. Only the
+app's web page lives outside it.
 
 1. Open it [on Kaggle](https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster) and press **Copy & Edit**. The dataset is already attached.
 2. Choose **GPU T4 x2** and turn the internet on.
@@ -79,7 +79,7 @@ game's web page lives outside it.
 |---|---|
 | [`paper/`](paper) | LaTeX source, PDF and the [reference check](paper/references_check.md) |
 | [`figures/`](figures), [`results/`](results) | figures and all scores, written by the notebook |
-| [`huggingface/`](huggingface) | the game |
+| [`huggingface/`](huggingface) | the app |
 
 ## Cite
 
