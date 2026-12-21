@@ -104,3 +104,6 @@ One notebook holds all the Python code and writes the app files, figures, result
    supported. Two questions came from the results. Is the tie between models also there on the 123 strong-flare regions of the training set, out of
    fold? How far does a single magnetic number get, chosen on the training regions and used without fitting? Both are reported as exploratory,
    whatever they show, and change no verdict.
+3. **2026-12-21, final run on Kaggle.** I first ran everything on my laptop (one RTX 4060), then ran the same notebook on Kaggle (two T4 GPUs). The networks came out slightly
+   different, because GPU training is not repeatable bit for bit: test AUCs moved by at most 0.003 and no verdict changed. The out-of-fold lead of the full network over the magnetic
+   numbers moved from 0.036 to 0.039. All reported numbers come from the Kaggle run.

@@ -20,7 +20,7 @@
    "flux": 7.411764705882354e-05,
    "name": "M7.4",
    "strong": 1,
-   "odds": 0.1476,
+   "odds": 0.1457,
    "numbers_odds": 0.2306,
    "call": 1
   },
@@ -31,7 +31,7 @@
    "flux": 0.00011764705882352942,
    "name": "X1.2",
    "strong": 1,
-   "odds": 0.5047,
+   "odds": 0.5032,
    "numbers_odds": 0.7505,
    "call": 1
   },
@@ -42,7 +42,7 @@
    "flux": 5.764705882352941e-05,
    "name": "M5.8",
    "strong": 1,
-   "odds": 0.2733,
+   "odds": 0.2897,
    "numbers_odds": 0.0725,
    "call": 1
   },
@@ -53,7 +53,7 @@
    "flux": 2.3529411764705884e-05,
    "name": "M2.4",
    "strong": 1,
-   "odds": 0.2758,
+   "odds": 0.256,
    "numbers_odds": 0.078,
    "call": 1
   },
@@ -64,7 +64,7 @@
    "flux": 0.0001529411764705882,
    "name": "X1.5",
    "strong": 1,
-   "odds": 0.6296,
+   "odds": 0.5904,
    "numbers_odds": 0.425,
    "call": 1
   },
@@ -75,7 +75,7 @@
    "flux": 1.2941176470588236e-05,
    "name": "M1.3",
    "strong": 1,
-   "odds": 0.1156,
+   "odds": 0.0975,
    "numbers_odds": 0.1277,
    "call": 1
   },
@@ -86,7 +86,7 @@
    "flux": 0.00010235294117647059,
    "name": "X1.0",
    "strong": 1,
-   "odds": 0.2529,
+   "odds": 0.2242,
    "numbers_odds": 0.1425,
    "call": 1
   },
@@ -97,7 +97,7 @@
    "flux": 2.5882352941176472e-05,
    "name": "M2.6",
    "strong": 1,
-   "odds": 0.544,
+   "odds": 0.5388,
    "numbers_odds": 0.6131,
    "call": 1
   },
@@ -108,7 +108,7 @@
    "flux": 7.1764705882352925e-06,
    "name": "C7.2",
    "strong": 0,
-   "odds": 0.3778,
+   "odds": 0.358,
    "numbers_odds": 0.5212,
    "call": 1
   },
@@ -119,7 +119,7 @@
    "flux": 1.2941176470588237e-06,
    "name": "C1.3",
    "strong": 0,
-   "odds": 0.0158,
+   "odds": 0.0186,
    "numbers_odds": 0.025,
    "call": 0
   },
@@ -130,7 +130,7 @@
    "flux": 1.1058823529411764e-06,
    "name": "C1.1",
    "strong": 0,
-   "odds": 0.0037,
+   "odds": 0.0034,
    "numbers_odds": 0.0034,
    "call": 0
   },
@@ -141,7 +141,7 @@
    "flux": 2.705882352941177e-06,
    "name": "C2.7",
    "strong": 0,
-   "odds": 0.1832,
+   "odds": 0.1682,
    "numbers_odds": 0.0681,
    "call": 1
   },
@@ -152,7 +152,7 @@
    "flux": 2.4705882352941173e-06,
    "name": "C2.5",
    "strong": 0,
-   "odds": 0.0407,
+   "odds": 0.0449,
    "numbers_odds": 0.0197,
    "call": 0
   },
@@ -163,7 +163,7 @@
    "flux": 3.5294117647058825e-06,
    "name": "C3.5",
    "strong": 0,
-   "odds": 0.042,
+   "odds": 0.041,
    "numbers_odds": 0.02,
    "call": 0
   },
@@ -174,7 +174,7 @@
    "flux": 2.11764705882353e-06,
    "name": "C2.1",
    "strong": 0,
-   "odds": 0.0051,
+   "odds": 0.006,
    "numbers_odds": 0.015,
    "call": 0
   },
@@ -185,7 +185,7 @@
    "flux": 4.235294117647059e-06,
    "name": "C4.2",
    "strong": 0,
-   "odds": 0.0043,
+   "odds": 0.0032,
    "numbers_odds": 0.0182,
    "call": 0
   },
@@ -196,7 +196,7 @@
    "flux": 8.117647058823529e-07,
    "name": "B8.1",
    "strong": 0,
-   "odds": 0.04,
+   "odds": 0.0476,
    "numbers_odds": 0.064,
    "call": 0
   },
@@ -207,7 +207,7 @@
    "flux": 1e-09,
    "name": "no flare listed",
    "strong": 0,
-   "odds": 0.0405,
+   "odds": 0.033,
    "numbers_odds": 0.0142,
    "call": 0
   },
@@ -218,7 +218,7 @@
    "flux": 1.5294117647058823e-07,
    "name": "B1.5",
    "strong": 0,
-   "odds": 0.0047,
+   "odds": 0.0049,
    "numbers_odds": 0.0191,
    "call": 0
   },
@@ -229,7 +229,7 @@
    "flux": 1e-09,
    "name": "no flare listed",
    "strong": 0,
-   "odds": 0.0037,
+   "odds": 0.0034,
    "numbers_odds": 0.0014,
    "call": 0
   },
@@ -240,7 +240,7 @@
    "flux": 1e-09,
    "name": "no flare listed",
    "strong": 0,
-   "odds": 0.0031,
+   "odds": 0.0025,
    "numbers_odds": 0.0071,
    "call": 0
   },
@@ -251,7 +251,7 @@
    "flux": 1e-09,
    "name": "no flare listed",
    "strong": 0,
-   "odds": 0.0034,
+   "odds": 0.003,
    "numbers_odds": 0.0023,
    "call": 0
   },
@@ -262,7 +262,7 @@
    "flux": 1e-09,
    "name": "no flare listed",
    "strong": 0,
-   "odds": 0.0027,
+   "odds": 0.0028,
    "numbers_odds": 0.0117,
    "call": 0
   },
@@ -273,7 +273,7 @@
    "flux": 1.5294117647058823e-07,
    "name": "B1.5",
    "strong": 0,
-   "odds": 0.0102,
+   "odds": 0.0098,
    "numbers_odds": 0.0102,
    "call": 0
   }

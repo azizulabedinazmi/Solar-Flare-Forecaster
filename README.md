@@ -31,13 +31,13 @@ magnetic map. On the test set I could not tell them apart.**
 | Guessing | 0.500 | |
 | **One number**: length of the line where opposite magnetic poles meet | **0.856** | 0.781 to 0.912 |
 | 65 simple measurements, logistic regression | 0.859 | 0.785 to 0.915 |
-| Network, magnetic map only | 0.850 | 0.783 to 0.903 |
-| Network, all 10 channels, last moment only | 0.867 | 0.807 to 0.914 |
-| **Network, all 40 images** | **0.862** | 0.796 to 0.913 |
+| Network, magnetic map only | 0.849 | 0.782 to 0.903 |
+| Network, all 10 channels, last moment only | 0.864 | 0.803 to 0.910 |
+| **Network, all 40 images** | **0.862** | 0.795 to 0.913 |
 
 - **Everything beats guessing.** The models find real warning signs.
 - **The network does not clearly beat one number.** The test set has only 25 regions with strong flares, too few to separate scores this close.
-- **There is a hint of more.** On 123 such regions in the training set, scored out of fold, the network leads the simple measurements by 0.036 (0.021 to 0.052). I
+- **There is a hint of more.** On 123 such regions in the training set, scored out of fold, the network leads the simple measurements by 0.039 (0.024 to 0.055). I
   looked at this after the test results, so treat it as a lead to follow, not a finding.
 - **Earlier images did not help.** One look ten minutes before is as good as four looks over 12 hours.
 - **The benchmark's official score is hard to read.** Always answering "tiny flare" has an error of 1.54e-5. The benchmark's published network is at 3.6e-5 and my models at 1.39e-5 to
@@ -73,7 +73,7 @@ game's web page lives outside it.
 
 1. Open it [on Kaggle](https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster) and press **Copy & Edit**. The dataset is already attached.
 2. Choose **GPU T4 x2** and turn the internet on.
-3. Run all cells. Training took about an hour and a half on one laptop RTX 4060.
+3. Run all cells. The full run took about 1 h 45 min on Kaggle. The numbers here come from that run.
 
 | Folder | What is in it |
 |---|---|
