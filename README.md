@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster"><img src="assets/badges/kaggle.svg" alt="Kaggle notebook, T4 x2"/></a>
-  <a href="paper/solar_flare_forecaster.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
+  <a href="Solar-Flare-Forecaster-Paper.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
   <a href="https://www.python.org/"><img src="assets/badges/python.svg" alt="Python"/></a>
   <a href="https://pytorch.org/"><img src="assets/badges/pytorch.svg" alt="PyTorch"/></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="MIT licence"/></a>
@@ -17,7 +17,7 @@ magnetic map. On the test set I could not tell them apart.**
 <p align="center">
   <a href="https://huggingface.co/spaces/azizulabedinazmi/solar-flare-forecaster"><b>Play against the model</b></a> ·
   <a href="https://www.kaggle.com/code/azizulabedinazmi/solar-flare-forecaster"><b>Run the notebook</b></a> ·
-  <a href="paper/solar_flare_forecaster.pdf"><b>Read the paper</b></a>
+  <a href="Solar-Flare-Forecaster-Paper.pdf"><b>Read the paper</b></a>
 </p>
 
 <p align="center">
@@ -77,7 +77,7 @@ app's web page lives outside it.
 
 | Folder | What is in it |
 |---|---|
-| [`paper/`](paper) | LaTeX source, PDF and the [reference check](paper/references_check.md) |
+| [`paper/`](paper) | LaTeX source of the paper and the [reference check](paper/references_check.md) |
 | [`figures/`](figures), [`results/`](results) | figures and all scores, written by the notebook |
 | [`huggingface/`](huggingface) | the app |
 
